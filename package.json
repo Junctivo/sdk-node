@@ -1,0 +1,78 @@
+{
+  "name": "@junctivo/node",
+  "version": "2.0.0",
+  "description": "Junctivo production conformance SDK for Node: Express/Fastify middleware that locally redacts bounded traffic captures and ships gzip-signed batches without waiting for Junctivo I/O on the request path.",
+  "keywords": [
+    "junctivo",
+    "conformance",
+    "middleware",
+    "express",
+    "fastify",
+    "redaction",
+    "observability"
+  ],
+  "license": "Apache-2.0",
+  "author": "Junctivo",
+  "homepage": "https://github.com/Junctivo/sdk-node",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Junctivo/sdk-node.git"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./express": {
+      "types": "./dist/express.d.ts",
+      "import": "./dist/express.js"
+    },
+    "./fastify": {
+      "types": "./dist/fastify.d.ts",
+      "import": "./dist/fastify.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@junctivo/redact": "file:vendor/junctivo-redact-2.0.0.tgz"
+  },
+  "bundleDependencies": [
+    "@junctivo/redact"
+  ],
+  "peerDependencies": {
+    "express": "^4.18.0 || ^5.0.0",
+    "fastify": "^4.0.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.20.8",
+    "express": "^5.3.0",
+    "fastify": "^5.12.9",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
